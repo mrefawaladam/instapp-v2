@@ -38,5 +38,30 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
     {
         return $this->model->paginate($perPage);
     }
+
+    /**
+     * Find user by username
+     *
+     * @param string $username
+     * @return User|null
+     */
+    public function findByUsername(string $username): ?User
+    {
+        return $this->model->where('username', $username)->first();
+    }
+
+    /**
+     * Update user profile
+     *
+     * @param int $id
+     * @param array $data
+     * @return User
+     */
+    public function updateProfile(int $id, array $data): User
+    {
+        $user = $this->find($id);
+        $user->update($data);
+        return $user->fresh();
+    }
 }
 

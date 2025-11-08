@@ -4,7 +4,9 @@
         <Logo />
 
         <!-- Title -->
-        <h2 class="text-center text-gray-900 text-lg mb-8">Login to continue</h2>
+        <h2 class="text-center text-gray-900 text-lg mb-8">
+            Login to continue
+        </h2>
 
         <!-- Error Message -->
         <Alert v-if="error" :message="error" type="error" class="mb-4" />
@@ -53,7 +55,10 @@
         <!-- Sign Up Link -->
         <div class="mt-6 text-center text-sm">
             <span class="text-gray-500">Don't have an account? </span>
-            <Link href="/register" class="text-orange-600 font-medium hover:text-orange-700">
+            <Link
+                href="/register"
+                class="text-orange-600 font-medium hover:text-orange-700"
+            >
                 Sign Up
             </Link>
         </div>
@@ -61,15 +66,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive } from 'vue';
-import { Link, router } from '@inertiajs/vue3';
-import { useAuth } from '../composables/useAuth';
-import type { LoginCredentials } from '../types/auth';
-import AuthCard from '../Components/Auth/AuthCard.vue';
-import Logo from '../Components/Auth/Logo.vue';
-import Input from '../Components/UI/Input.vue';
-import Button from '../Components/UI/Button.vue';
-import Alert from '../Components/UI/Alert.vue';
+import { ref, reactive } from "vue";
+import { Link, router } from "@inertiajs/vue3";
+import { useAuth } from "../../composables/useAuth";
+import type { LoginCredentials } from "../../types/auth";
+import AuthCard from "../../Components/Auth/AuthCard.vue";
+import Logo from "../../Components/Auth/Logo.vue";
+import Input from "../../Components/UI/Input.vue";
+import Button from "../../Components/UI/Button.vue";
+import Alert from "../../Components/UI/Alert.vue";
 
 defineOptions({
     layout: null,
@@ -77,18 +82,18 @@ defineOptions({
 
 const { login, loading, error } = useAuth();
 
-const focusedField = ref<string>('');
+const focusedField = ref<string>("");
 
 const form = reactive<LoginCredentials>({
-    identifier: '',
-    password: '',
+    identifier: "",
+    password: "",
 });
 
 const handleLogin = async () => {
     const response = await login(form);
-    
+
     if (response.success) {
-        router.visit('/');
+        router.visit("/profile");
     }
 };
 </script>
@@ -96,4 +101,3 @@ const handleLogin = async () => {
 <style scoped>
 /* Additional custom styles if needed */
 </style>
-

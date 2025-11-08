@@ -35,7 +35,6 @@ class AuthService extends BaseService implements AuthServiceInterface
      */
     public function register(array $data): User
     {
-        // Hash password
         $data['password'] = Hash::make($data['password']);
 
         return $this->authRepository->createUser($data);
@@ -56,12 +55,10 @@ class AuthService extends BaseService implements AuthServiceInterface
             return null;
         }
 
-        // Check if user is active
         if (!$user->is_active) {
             return null;
         }
 
-        // Create session
         Auth::login($user);
 
         return [
@@ -77,7 +74,6 @@ class AuthService extends BaseService implements AuthServiceInterface
      */
     public function logout(User $user): bool
     {
-        // Logout session
         Auth::logout();
 
         // Invalidate session

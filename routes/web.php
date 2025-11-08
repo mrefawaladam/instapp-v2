@@ -4,10 +4,6 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 // Public routes
-Route::get('/', function () {
-    return Inertia::render('Welcome');
-});
-
 Route::get('/login', function () {
     return Inertia::render('Auth/Login');
 })->name('login')->middleware('guest');
@@ -15,3 +11,16 @@ Route::get('/login', function () {
 Route::get('/register', function () {
     return Inertia::render('Auth/Register');
 })->name('register')->middleware('guest');
+
+// Protected routes
+Route::get('/', function () {
+    return Inertia::render('Feed');
+})->name('feed')->middleware('auth.custom');
+
+Route::get('/profile', function () {
+    return Inertia::render('Profile');
+})->name('profile')->middleware('auth.custom');
+
+Route::get('/posts/create', function () {
+    return Inertia::render('CreatePost');
+})->name('posts.create')->middleware('auth.custom');

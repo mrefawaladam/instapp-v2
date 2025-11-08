@@ -13,6 +13,8 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "preserve",
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
 
     /* Linting */
     "strict": true,
@@ -21,7 +23,6 @@
     "noFallthroughCasesInSwitch": true,
 
     /* Vue */
-    "types": ["vite/client"],
     
     /* Path Aliases */
     "baseUrl": ".",
@@ -29,7 +30,15 @@
       "@/*": ["./resources/js/*"]
     }
   },
-  "include": ["resources/js/**/*.ts", "resources/js/**/*.d.ts", "resources/js/**/*.tsx", "resources/js/**/*.vue", "resources/js/vue-shim.d.ts"],
+  "include": [
+    "resources/js/**/*.ts", 
+    "resources/js/**/*.d.ts", 
+    "resources/js/**/*.tsx", 
+    "resources/js/**/*.vue", 
+    "resources/js/vue-shim.d.ts", 
+    "resources/js/env.d.ts"
+  ],
+  "exclude": ["vendor", "public/build"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
 

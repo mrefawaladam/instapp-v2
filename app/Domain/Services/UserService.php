@@ -82,5 +82,32 @@ class UserService extends BaseService implements UserServiceInterface
     {
         return $this->userRepository->find($id);
     }
+
+    /**
+     * Update user profile (bio, avatar, display_name)
+     *
+     * @param int $id
+     * @param array $data
+     * @return User
+     */
+    public function updateProfile(int $id, array $data): User
+    {
+        // Only allow specific fields for profile update
+        $allowedFields = ['bio', 'avatar_url', 'display_name', 'username'];
+        $profileData = array_intersect_key($data, array_flip($allowedFields));
+
+        return $this->userRepository->updateProfile($id, $profileData);
+    }
+
+    /**
+     * Get user by username
+     *
+     * @param string $username
+     * @return User|null
+     */
+    public function getUserByUsername(string $username): ?User
+    {
+        return $this->userRepository->findByUsername($username);
+    }
 }
 

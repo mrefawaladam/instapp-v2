@@ -5,12 +5,14 @@ namespace App\Http\Controllers;
 use App\Domain\Contracts\Services\AuthServiceInterface;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
+use App\Http\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
+    use ApiResponse;
     /**
      * The auth service instance
      *
@@ -39,19 +41,11 @@ class AuthController extends Controller
         try {
             $user = $this->authService->register($request->validated());
 
-            return response()->json([
-                'success' => true,
-                'message' => 'User registered successfully.',
-                'data' => [
-                    'user' => $user,
-                ],
-            ], 201);
+            return $this->successResponse([
+                'user' => $user,
+            ], 'User registered successfully.', 201);
         } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Registration failed.',
-                'error' => $e->getMessage(),
-            ], 500);
+            return $this->errorResponse('Registration failed.', 500, $e->getMessage());
         }
     }
 
@@ -70,25 +64,16 @@ class AuthController extends Controller
             );
 
             if (!$result) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Invalid credentials.',
-                ], 401);
+                return $this->errorResponse('Invalid credentials.', 401);
             }
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Login successful.',
-                'data' => [
-                    'user' => $result['user'],
-                ],
-            ], 200);
+            $request->session()->regenerate();
+
+            return $this->successResponse([
+                'user' => $result['user'],
+            ], 'Login successful.');
         } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Login failed.',
-                'error' => $e->getMessage(),
-            ], 500);
+            return $this->errorResponse('Login failed.', 500, $e->getMessage());
         }
     }
 
@@ -104,24 +89,14 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if (!$user) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'User not authenticated.',
-                ], 401);
+                return $this->errorResponse('User not authenticated.', 401);
             }
 
             $this->authService->logout($user);
 
-            return response()->json([
-                'success' => true,
-                'message' => 'Logout successful.',
-            ], 200);
+            return $this->successResponse(null, 'Logout successful.');
         } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Logout failed.',
-                'error' => $e->getMessage(),
-            ], 500);
+            return $this->errorResponse('Logout failed.', 500, $e->getMessage());
         }
     }
 
@@ -137,24 +112,14 @@ class AuthController extends Controller
             $user = Auth::user();
 
             if (!$user) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'User not authenticated.',
-                ], 401);
+                return $this->errorResponse('User not authenticated.', 401);
             }
 
-            return response()->json([
-                'success' => true,
-                'data' => [
-                    'user' => $user,
-                ],
-            ], 200);
+            return $this->successResponse([
+                'user' => $user,
+            ], 'User retrieved successfully.');
         } catch (\Exception $e) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Failed to get user.',
-                'error' => $e->getMessage(),
-            ], 500);
+            return $this->errorResponse('Failed to get user.', 500, $e->getMessage());
         }
     }
 }

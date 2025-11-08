@@ -38,5 +38,22 @@ interface UserServiceInterface extends BaseServiceInterface
      * @return User|null
      */
     public function getUserById($id): ?User;
+
+    /**
+     * Update user profile (bio, avatar, display_name)
+     *
+     * @param int $id
+     * @param array $data
+     * @return User
+     */
+    public function updateProfile(int $id, array $data): User;
+
+    /**
+     * Get user by username
+     *
+     * @param string $username
+     * @return User|null
+     */
+    public function getUserByUsername(string $username): ?User;
 }
 

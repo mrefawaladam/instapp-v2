@@ -19,7 +19,7 @@ export function useAuth() {
             
             if (response.data.success && response.data.data) {
                 user.value = response.data.data.user;
-                router.visit('/');
+                router.visit('/profile');
             }
 
             return response.data;
@@ -46,7 +46,7 @@ export function useAuth() {
             
             if (response.data.success && response.data.data) {
                 user.value = response.data.data.user;
-                router.visit('/');
+                router.visit('/profile');
             }
 
             return response.data;
