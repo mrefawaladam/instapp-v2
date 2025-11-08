@@ -85,6 +85,7 @@ class ProfileController extends Controller
                 return $this->errorResponse('User not authenticated.', 401);
             }
 
+            // Check for file upload - must check before validated()
             $avatarFile = null;
             $hasFile = $request->hasFile('avatar');
             
@@ -95,6 +96,7 @@ class ProfileController extends Controller
             Log::info('Profile update - hasFile(avatar): ' . ($hasFile ? 'true' : 'false'));
             Log::info('Profile update - all files: ' . json_encode(array_keys($request->allFiles())));
             
+            // Also check if file is in all() data
             if (!$hasFile && $request->has('avatar')) {
                 Log::info('Profile update - avatar found in all() but not as file');
             }
@@ -105,9 +107,11 @@ class ProfileController extends Controller
                 Log::info('Profile update - avatar isValid: ' . ($avatarFile && $avatarFile->isValid() ? 'true' : 'false'));
             }
 
+            // Get validated data (excluding file)
             $data = $request->validated();
             Log::info('Profile update - validated data keys: ' . json_encode(array_keys($data)));
 
+            // Handle avatar file upload
             if ($avatarFile && $avatarFile->isValid()) {
                 try {
                     // Delete old avatar if exists
@@ -118,9 +122,11 @@ class ProfileController extends Controller
                         }
                     }
 
+                    // Store new avatar
                     $avatarPath = $avatarFile->store('avatars', 'public');
                     Log::info('Profile update - avatar stored at: ' . $avatarPath);
                     
+                    // Ensure the path is correct
                     if ($avatarPath) {
                         $data['avatar_url'] = '/storage/' . $avatarPath;
                         Log::info('Profile update - avatar_url set to: ' . $data['avatar_url']);
@@ -136,6 +142,7 @@ class ProfileController extends Controller
                 Log::warning('Profile update - No valid avatar file provided');
             }
 
+            // Remove avatar from data if it's a file (already processed)
             unset($data['avatar']);
 
             $updatedUser = $this->userService->updateProfile($user->id, $data);

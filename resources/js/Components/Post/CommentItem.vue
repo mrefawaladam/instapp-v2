@@ -8,7 +8,7 @@
                 <img
                     :src="
                         comment.user?.avatar_url ||
-                        'https://via.placeholder.com/32'
+                        DEFAULT_AVATAR
                     "
                     :alt="comment.user?.username || 'User'"
                     class="w-full h-full rounded-full object-cover"
@@ -120,6 +120,7 @@
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
+import { DEFAULT_AVATAR } from "../../constants/avatar";
 import type { Comment } from "../../types/comment";
 
 interface Props {

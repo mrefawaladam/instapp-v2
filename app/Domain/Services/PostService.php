@@ -72,7 +72,9 @@ class PostService extends BaseService implements PostServiceInterface
             // Update post data
             $post->update($data);
 
+            // Handle media uploads if provided
             if (!empty($mediaFiles)) {
+                // Delete old media files
                 foreach ($post->media as $media) {
                     if (strpos($media->url, '/storage/') === 0) {
                         $oldPath = str_replace('/storage/', '', $media->url);
@@ -82,8 +84,10 @@ class PostService extends BaseService implements PostServiceInterface
                     }
                 }
 
+                // Delete old media records
                 $post->media()->delete();
 
+                // Upload new media
                 foreach ($mediaFiles as $index => $file) {
                     if ($file && $file->isValid()) {
                         $path = $file->store('posts', 'public');
@@ -150,11 +154,13 @@ class PostService extends BaseService implements PostServiceInterface
             return null;
         }
 
+        // Check visibility if userId is provided
         if ($userId !== null) {
             $isOwner = $post->user_id === $userId;
             $isPublic = $post->visibility === 'public';
             $isFollower = false;
 
+            // Check if user is following the post owner
             if (!$isOwner) {
                 $isFollower = DB::table('follows')
                     ->where('follower_id', $userId)
@@ -162,11 +168,18 @@ class PostService extends BaseService implements PostServiceInterface
                     ->where('status', 'active')
                     ->exists();
             }
+
+            // Visibility rules:
+            // - public: everyone can see
+            // - followers: only followers can see
+            // - private: only followers can see (same as followers)
             if (!$isOwner) {
                 if ($isPublic) {
+                    // Public posts are visible to everyone
                 } elseif ($post->visibility === 'followers' || $post->visibility === 'private') {
+                    // Followers/Private posts: only followers can see
                     if (!$isFollower) {
-                        return null;
+                        return null; // Not authorized to view
                     }
                 }
             }

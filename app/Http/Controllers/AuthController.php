@@ -67,6 +67,7 @@ class AuthController extends Controller
                 return $this->errorResponse('Invalid credentials.', 401);
             }
 
+            // Regenerate session ID for security
             $request->session()->regenerate();
 
             return $this->successResponse([

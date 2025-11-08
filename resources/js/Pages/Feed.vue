@@ -48,7 +48,7 @@
                                 <img
                                     :src="
                                         post.user?.avatar_url ||
-                                        'https://via.placeholder.com/40'
+                                        DEFAULT_AVATAR
                                     "
                                     :alt="post.user?.username || 'User'"
                                     class="w-full h-full rounded-full object-cover"
@@ -232,7 +232,7 @@
                                 <img
                                     :src="
                                         currentUser?.avatar_url ||
-                                        'https://via.placeholder.com/24'
+                                        DEFAULT_AVATAR
                                     "
                                     alt="Your profile"
                                     class="w-full h-full rounded-full object-cover"
@@ -321,6 +321,7 @@ import { usePost } from "../composables/usePost";
 import { useAuth } from "../composables/useAuth";
 import { useLike } from "../composables/useLike";
 import { useComment } from "../composables/useComment";
+import { DEFAULT_AVATAR } from "../constants/avatar";
 import type { Post } from "../types/post";
 import BottomNavigation from "../Components/Layout/BottomNavigation.vue";
 import ImageSlider from "../Components/Post/ImageSlider.vue";

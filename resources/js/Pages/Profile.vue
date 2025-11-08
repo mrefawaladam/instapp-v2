@@ -33,10 +33,7 @@
                     >
                         <div class="w-full h-full rounded-full bg-white p-0.5">
                             <img
-                                :src="
-                                    user?.avatar_url ||
-                                    'https://via.placeholder.com/96'
-                                "
+                                :src="user?.avatar_url || DEFAULT_AVATAR"
                                 :alt="user?.username || 'Profile'"
                                 class="w-full h-full rounded-full object-cover"
                             />
@@ -223,7 +220,7 @@
                                         :src="
                                             avatarPreview ||
                                             user?.avatar_url ||
-                                            'https://via.placeholder.com/128'
+                                            DEFAULT_AVATAR
                                         "
                                         :alt="user?.username || 'Profile'"
                                         class="w-full h-full rounded-full object-cover"
@@ -322,6 +319,7 @@ import { computed, ref, onMounted, watch } from "vue";
 import { usePage } from "@inertiajs/vue3";
 import { useProfile } from "../composables/useProfile";
 import { useAuth } from "../composables/useAuth";
+import { DEFAULT_AVATAR } from "../constants/avatar";
 import BottomNavigation from "../Components/Layout/BottomNavigation.vue";
 import Alert from "../Components/UI/Alert.vue";
 import type { ProfileData } from "../types/profile";

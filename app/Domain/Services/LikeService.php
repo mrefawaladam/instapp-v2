@@ -22,9 +22,11 @@ class LikeService extends BaseService implements LikeServiceInterface
         $isLiked = $this->likeRepository->isLiked($userId, $postId);
 
         if ($isLiked) {
+            // Unlike
             $this->likeRepository->unlike($userId, $postId);
             $isLiked = false;
         } else {
+            // Like (will fail silently if already liked due to unique constraint)
             $this->likeRepository->like($userId, $postId);
             $isLiked = true;
         }

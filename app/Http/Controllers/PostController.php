@@ -67,12 +67,13 @@ class PostController extends Controller
             $viewerId = $viewer ? $viewer->id : null;
             $perPage = $request->input('per_page', 15);
 
+            // Use visibility-aware method if viewer is logged in
             if ($viewerId !== null) {
                 $posts = $this->postService->getByUserIdForViewer($userId, $viewerId, $perPage);
             } else {
-
+                // For non-authenticated users, only show public posts
                 $posts = $this->postService->getByUserId($userId, $perPage);
-
+                // Filter to only public posts
                 $posts->setCollection(
                     $posts->getCollection()->filter(function ($post) {
                         return $post->visibility === 'public';
@@ -136,7 +137,7 @@ class PostController extends Controller
             }
 
             $data = $request->only(['caption', 'visibility', 'location']);
-
+            // Handle array of images: images[0], images[1], etc.
             $images = [];
             $allFiles = $request->allFiles();
             foreach ($allFiles as $key => $file) {
@@ -174,7 +175,7 @@ class PostController extends Controller
             }
 
             $data = $request->only(['caption', 'visibility', 'location']);
-
+            // Handle array of images: images[0], images[1], etc.
             $images = [];
             $allFiles = $request->allFiles();
             foreach ($allFiles as $key => $file) {
@@ -185,7 +186,7 @@ class PostController extends Controller
                 }
             }
 
-
+            // Remove null values
             $data = array_filter($data, function ($value) {
                 return $value !== null;
             });

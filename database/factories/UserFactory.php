@@ -23,11 +23,20 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $firstName = fake()->firstName();
+        $lastName = fake()->lastName();
+        $username = strtolower($firstName . $lastName . fake()->numberBetween(1, 9999));
+        
         return [
-            'name' => fake()->name(),
+            'username' => $username,
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'display_name' => fake()->optional(0.7)->name(),
+            'bio' => fake()->optional(0.5)->sentence(),
+            'avatar_url' => fake()->optional(0.6)->imageUrl(200, 200, 'people', true),
+            'is_active' => true,
+            'is_verified' => fake()->boolean(20), 
+            'email_verified_at' => now(),
             'remember_token' => Str::random(10),
         ];
     }

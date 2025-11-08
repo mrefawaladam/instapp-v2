@@ -37,14 +37,17 @@ class PostRepository extends BaseRepository implements PostRepositoryInterface
             ->where(function ($query) use ($userId, $followingIds) {
                 // Public posts
                 $query->where('visibility', 'public')
+                    // Posts from users that the current user follows (for followers visibility)
                     ->orWhere(function ($q) use ($userId, $followingIds) {
                         $q->where('visibility', 'followers')
                             ->whereIn('user_id', $followingIds);
                     })
+                    // Private posts - only visible to followers
                     ->orWhere(function ($q) use ($userId, $followingIds) {
                         $q->where('visibility', 'private')
                             ->whereIn('user_id', $followingIds);
                     })
+                    // User's own posts (all visibility)
                     ->orWhere('user_id', $userId);
             })
             ->orderBy('created_at', 'desc')
@@ -93,7 +96,9 @@ class PostRepository extends BaseRepository implements PostRepositoryInterface
                 if ($isOwner) {
                     $query->whereRaw('1 = 1'); // Always true
                 } else {
+                    // Public posts
                     $query->where('visibility', 'public')
+                        // Private/Followers posts: only if viewer is following
                         ->orWhere(function ($q) use ($isFollowing) {
                             if ($isFollowing) {
                                 $q->whereIn('visibility', ['followers', 'private']);
