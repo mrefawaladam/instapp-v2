@@ -142,11 +142,7 @@
             </div>
 
             <!-- Error Message -->
-            <Alert
-                v-if="postError"
-                :message="postError"
-                type="error"
-            />
+            <Alert v-if="postError" :message="postError" type="error" />
         </div>
 
         <!-- Bottom Navigation -->
@@ -190,7 +186,10 @@ const handleImageSelect = (event: Event) => {
     if (files && files.length > 0) {
         // Limit to 10 images
         const maxImages = 10;
-        const filesArray = Array.from(files).slice(0, maxImages - selectedImages.value.length);
+        const filesArray = Array.from(files).slice(
+            0,
+            maxImages - selectedImages.value.length
+        );
 
         filesArray.forEach((file) => {
             if (file.type.startsWith("image/")) {
@@ -225,12 +224,10 @@ const handleCreatePost = async () => {
         const response = await createPost(form.value);
 
         if (response.success) {
-            // Redirect to feed or profile
             router.visit("/");
         }
     } catch (err) {
-        // Error already handled by composable
+        console.error(err);
     }
 };
 </script>
-

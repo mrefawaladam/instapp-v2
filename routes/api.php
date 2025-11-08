@@ -5,6 +5,7 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SearchController;
 use Illuminate\Support\Facades\Route;
 
 // Auth API routes - using web middleware to enable session
@@ -44,5 +45,10 @@ Route::prefix('comments')->middleware('web')->group(function () {
     Route::post('/posts/{postId}', [CommentController::class, 'store'])->name('api.comments.store')->middleware('auth');
     Route::post('/{id}', [CommentController::class, 'update'])->name('api.comments.update')->middleware('auth');
     Route::delete('/{id}', [CommentController::class, 'destroy'])->name('api.comments.destroy')->middleware('auth');
+});
+
+// Search API routes - using web middleware to enable session
+Route::prefix('search')->middleware('web')->group(function () {
+    Route::get('/', [SearchController::class, 'search'])->name('api.search');
 });
 

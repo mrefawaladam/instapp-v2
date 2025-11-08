@@ -24,3 +24,7 @@ Route::get('/profile', function () {
 Route::get('/posts/create', function () {
     return Inertia::render('CreatePost');
 })->name('posts.create')->middleware('auth.custom');
+
+Route::get('/search', function () {
+    return Inertia::render('Search');
+})->name('search')->middleware('auth.custom');
