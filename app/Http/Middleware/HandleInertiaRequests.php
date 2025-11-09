@@ -2,8 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use Closure;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
+use Symfony\Component\HttpFoundation\Response;
 
 class HandleInertiaRequests extends Middleware
 {
@@ -40,6 +42,35 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'csrf_token' => csrf_token(),
         ];
+    }
+
+    /**
+     * Handle Inertia responses and ensure CSRF cookie is set
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $response = parent::handle($request, $next);
+
+        $csrfToken = csrf_token();
+        $cookieName = 'XSRF-TOKEN';
+
+        $secure = config('session.secure', false);
+        $sameSite = config('session.same_site', 'lax');
+
+        $response->headers->setCookie(
+            cookie(
+                $cookieName,
+                $csrfToken,
+                120, 
+                '/',
+                null,
+                $secure, 
+                false     
+            )->withSameSite($sameSite)  
+        );
+
+        return $response;
     }
 }

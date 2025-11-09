@@ -21,6 +21,10 @@ Route::get('/profile', function () {
     return Inertia::render('Profile');
 })->name('profile')->middleware('auth.custom');
 
+Route::get('/profile/{username}', function (string $username) {
+    return Inertia::render('Profile', ['username' => $username]);
+})->name('profile.user')->middleware('auth.custom');
+
 Route::get('/posts/create', function () {
     return Inertia::render('CreatePost');
 })->name('posts.create')->middleware('auth.custom');

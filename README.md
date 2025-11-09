@@ -1,59 +1,208 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# InstApp v2
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi Instagram-like yang dibangun dengan Laravel 12 dan Inertia.js Vue 3.
 
-## About Laravel
+## Teknologi yang Digunakan
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend**: Laravel 12
+- **Frontend**: Vue 3 dengan TypeScript
+- **SSR Framework**: Inertia.js
+- **Styling**: Tailwind CSS
+- **Build Tool**: Vite
+- **Database**: SQLite (default) / MySQL / PostgreSQL
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Persyaratan Sistem
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Sebelum memulai, pastikan Anda telah menginstall:
 
-## Learning Laravel
+- **PHP** >= 8.2
+- **Composer** (dependency manager untuk PHP)
+- **Node.js** >= 18.x dan **npm** atau **yarn**
+- **Database** (SQLite, MySQL, atau PostgreSQL)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Instalasi
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 1. Clone Repository
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/mrefawaladam/instapp-v2
+cd instapp-v2
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2. Install Dependencies PHP
 
-### Premium Partners
+```bash
+composer install
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 3. Setup Environment
 
-## Contributing
+Buat file `.env` dari template (jika belum ada):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+Atau jika file `.env.example` tidak ada, buat file `.env` baru dan konfigurasi sesuai kebutuhan:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 4. Konfigurasi Database
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Untuk SQLite (default):**
 
-## License
+Buat file database SQLite:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+touch database/database.sqlite
+```
+
+Pastikan konfigurasi di `.env`:
+
+```env
+DB_CONNECTION=sqlite
+DB_DATABASE=/absolute/path/to/database/database.sqlite
+```
+
+**Untuk MySQL/PostgreSQL:**
+
+Update file `.env` dengan konfigurasi database Anda:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database
+DB_USERNAME=username
+DB_PASSWORD=password
+```
+
+### 5. Jalankan Migration
+
+```bash
+php artisan migrate
+```
+
+### 6. (Opsional) Seed Database
+
+Jika ada seeder untuk data dummy:
+
+```bash
+php artisan db:seed
+```
+
+### 7. Install Dependencies Node.js
+
+```bash
+npm install
+```
+
+### 8. Build Assets
+
+Untuk development:
+
+```bash
+npm run dev
+```
+
+Atau untuk production:
+
+```bash
+npm run build
+```
+
+## Menjalankan Aplikasi
+
+### Development Mode
+
+Jalankan server Laravel dan Vite secara bersamaan:
+
+```bash
+composer run dev
+```
+
+Atau jalankan secara terpisah:
+
+**Terminal 1 - Laravel Server:**
+```bash
+php artisan serve
+```
+
+**Terminal 2 - Vite Dev Server:**
+```bash
+npm run dev
+```
+
+Aplikasi akan tersedia di `http://localhost:8000`
+
+### Production Mode
+
+1. Build assets terlebih dahulu:
+```bash
+npm run build
+```
+
+2. Optimasi Laravel:
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+3. Jalankan server:
+```bash
+php artisan serve
+```
+
+## Struktur Project
+
+```
+instapp-v2/
+├── app/
+│   ├── Domain/           # Domain layer (Contracts, Repositories, Services)
+│   ├── Http/             # HTTP layer (Controllers, Middleware, Requests)
+│   └── Models/           # Eloquent Models
+├── database/
+│   ├── migrations/       # Database migrations
+│   └── seeders/          # Database seeders
+├── resources/
+│   ├── js/
+│   │   ├── Components/   # Vue Components
+│   │   ├── Pages/        # Inertia Pages
+│   │   ├── composables/  # Vue Composables
+│   │   └── types/        # TypeScript types
+│   └── css/              # CSS files
+├── routes/
+│   ├── api.php          # API routes
+│   └── web.php          # Web routes
+└── tests/               # Test files
+```
+
+## Testing
+
+Jalankan test suite:
+
+```bash
+composer test
+```
+
+Atau dengan PHPUnit:
+
+```bash
+php artisan test
+```
+
+## Fitur Utama
+
+- ✅ Authentication & Authorization
+- ✅ Post Management
+- ✅ Media Upload
+- ✅ Like & Comment System
+- ✅ Follow/Unfollow Users
+- ✅ Search Functionality
+- ✅ Notifications
+- ✅ Bookmarks
+- ✅ Tags System
+

@@ -1,24 +1,31 @@
-import axios, { AxiosError } from 'axios';
-import { router } from '@inertiajs/vue3';
+import axios, { AxiosError, AxiosResponse } from "axios";
+import { router } from "@inertiajs/vue3";
 
-// Configure axios defaults
-axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
-axios.defaults.headers.common['Accept'] = 'application/json';
-axios.defaults.withCredentials = true;
+axios.defaults.headers.common["Accept"] = "application/json";
 
-// Add CSRF token to requests
-const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-if (csrfToken) {
-    axios.defaults.headers.common['X-CSRF-TOKEN'] = csrfToken;
+function updateCsrfToken(token: string) {
+    let metaTag = document.querySelector('meta[name="csrf-token"]');
+    if (!metaTag) {
+        metaTag = document.createElement("meta");
+        metaTag.setAttribute("name", "csrf-token");
+        document.head.appendChild(metaTag);
+    }
+    metaTag.setAttribute("content", token);
 }
 
-// Response interceptor
 axios.interceptors.response.use(
-    (response) => response,
+    (response: AxiosResponse) => {
+        const newToken =
+            response.headers["x-csrf-token"] ||
+            response.headers["X-CSRF-TOKEN"];
+        if (newToken) {
+            updateCsrfToken(newToken);
+        }
+        return response;
+    },
     (error: AxiosError) => {
         if (error.response?.status === 401) {
-            // Unauthorized - redirect to login
-            router.visit('/login');
+            router.visit("/login");
         }
         return Promise.reject(error);
     }
@@ -68,4 +75,3 @@ export function useApi() {
         delete: del,
     };
 }
-

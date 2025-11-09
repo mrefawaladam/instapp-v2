@@ -40,7 +40,7 @@
             <div v-for="post in posts" :key="post.id" class="border-b border-gray-200 pb-4 mb-4">
                 <!-- Post Header -->
                 <div class="flex items-center justify-between px-4 py-3">
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3 cursor-pointer" @click="goToProfile(post.user?.username)">
                         <div
                             class="w-10 h-10 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 p-0.5"
                         >
@@ -222,7 +222,7 @@
                     >
                         View all comments
                     </button>
-                    
+
                     <!-- Add Comment Form -->
                     <div v-if="currentUser" class="flex items-center gap-2">
                         <div
@@ -316,7 +316,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, computed } from "vue";
-import { usePage } from "@inertiajs/vue3";
+import { usePage, router } from "@inertiajs/vue3";
 import { usePost } from "../composables/usePost";
 import { useAuth } from "../composables/useAuth";
 import { useLike } from "../composables/useLike";
@@ -454,6 +454,12 @@ const loadFeed = async () => {
         }
     } catch (err) {
         // Error handled by composable
+    }
+};
+
+const goToProfile = (username?: string) => {
+    if (username) {
+        router.visit(`/profile/${username}`);
     }
 };
 

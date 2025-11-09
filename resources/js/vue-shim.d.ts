@@ -4,3 +4,11 @@ declare module '*.vue' {
     export default component;
 }
 
+import { AxiosInstance } from 'axios';
+
+declare global {
+    interface Window {
+        axios: AxiosInstance;
+    }
+}
+

@@ -380,7 +380,7 @@ const clearSearch = () => {
 };
 
 const goToProfile = (username: string) => {
-    router.visit(`/profile`);
+    router.visit(`/profile/${username}`);
 };
 
 const formatTimeAgo = (dateString: string): string => {

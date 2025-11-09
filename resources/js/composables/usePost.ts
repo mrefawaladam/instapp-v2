@@ -26,7 +26,7 @@ export function usePost() {
                 formData.append(`images[${index}]`, image);
             });
 
-            const response = await axios.post<PostResponse>('/api/posts/', formData);
+            const response = await axios.post<PostResponse>('/api/posts', formData);
             return response.data;
         } catch (err: any) {
             const errorMessage = err.response?.data?.message || 'Failed to create post';
